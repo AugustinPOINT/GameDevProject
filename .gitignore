@@ -1,3 +1,5 @@
+## --- GODOT ---
+
 # Godot 4.2+ specific ignores
 ~*.dll
 
@@ -23,3 +25,18 @@ mono_crash.*.json
 *.exe
 # Uncomment if your project does not version PCK files as runtime dependencies.
 # *.pck
+
+
+## --- VSCODE ---
+
+# Visual Studio Code
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+!.vscode/*.code-snippets
+!*.code-workspace
+
+# Built Visual Studio Code Extensions
+*.vsix

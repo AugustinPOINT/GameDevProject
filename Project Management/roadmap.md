@@ -145,3 +145,21 @@
 ## Version history
 
 - 1.0 — 2026-12-03 — Initial roadmap, re-baselined for a <5 h/week budget.
+
+
+## Alternative steps:
+**Steps**: Here are the main steps to achieve the Phase 0 objectives.
+
+----------------------------------- Phase 0 --------------------------------------
+1) Setup the project with the working gdextension setup.
+2) Implement in the `terrain-core` crate the surfacenets algorithm. Have a simple data storage solution (1 chunk to start), and use basic hardcoded isosurface functions.
+3) Add a chunk management system to load / unload parts of the terrain.
+4) Optimize the data storage using octrees and data compression (see OpenVDB).
+5) Start playing with fastnoise2 to create interesting "walkable" first worlds. Use the c++ library inside rust to create the node trees with code.
+6) Add basic shaders (triplanar)
+----------------------------------- Phase 1 --------------------------------------
+7) Optimization: profiling, parallelizing with rayon, LOD system ...
+8) Start organizing terrain preprocessing operations into passes. Ex: Pass0: convert world to SDF, Pass1: Erosion, Pass2: roads, Pass3: Procedural assets, Pass4: Constructive Shape Geometry, ...
+9) Convert world to SDF to perform CSG operations and terrain editing
+10) Add erosion
+11) 

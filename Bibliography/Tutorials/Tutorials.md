@@ -31,6 +31,7 @@ matters. Only keep what you actually read or intend to read.
 - godot-rust (gdext) — Rust bindings for Godot 4 via GDExtension. https://github.com/godot-rust/gdext (checked 2026-12-03)
 - The godot-rust Book. https://godot-rust.github.io/book/ (checked 2026-12-03)
 - rayon — data-parallelism library. https://github.com/rayon-rs/rayon (checked 2026-12-03)
+- What are modules. https://www.sheshbabu.com/posts/rust-module-system/
 
 ## Godot
 
