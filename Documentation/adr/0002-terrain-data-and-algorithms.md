@@ -64,6 +64,12 @@ meshing, and parallelism choices made here affect every later system.
 5. **rayon** parallelizes chunk streaming (generation + meshing) across cores.
 6. **FastNoise2** generates the procedural SDF.
 7. Player edits remesh only dirty chunks; the save format is versioned from day one.
+8. **Coordinate convention (Godot-style, right-handed):** `x` = right, `y` = up,
+   `-z` = forward. Applies to the whole terrain pipeline (SDF sampling, density
+   storage, meshing). Voxel corner numbering in the meshing crate follows
+   `i = dx | dy << 1 | dz << 2` (bit 0 = x, bit 1 = y, bit 2 = z); the mesher's
+   lookup tables and triangle winding must all be generated from this single
+   convention.
 
 ## Consequences
 
