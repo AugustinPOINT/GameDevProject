@@ -6,17 +6,7 @@ Pipeline: generate (first visit) OR load (already saved / player-edited),
 then serve corner lookups to the mesher without allocating.
 */
 
-/// A density grid for one chunk, stored as a flat row-major buffer.
-///
-/// Layout: grid points, not voxels. A chunk of `n` subdivisions per axis
-/// stores `(n+1)^3` samples, so that each voxel can read its 8 corners.
-/// Row-major with x as the unit stride: `idx = x + y*nx + z*nx*ny`.
-pub struct Densities {
-    /// Number of samples per axis (subdivisions + 1).
-    dims: [usize; 3],
-    /// Flat density buffer, row-major, len = nx*ny*nz.
-    data: Vec<f32>,
-}
+//-------------------------------|| PUBLIC TRAIT DensityGenerator ||--------------------------------//
 
 /// Anything that can produce density values: SDF, noise stack, test mock.
 ///
@@ -31,6 +21,21 @@ impl<F: Fn([f32; 3]) -> f32> DensityGenerator for F {
     fn sample(&self, position: [f32; 3]) -> f32 {
         self(position)
     }
+}
+
+
+//-------------------------------|| PUBLIC Densities ||--------------------------------//
+
+/// A density grid for one chunk, stored as a flat row-major buffer.
+///
+/// Layout: grid points, not voxels. A chunk of `n` subdivisions per axis
+/// stores `(n+1)^3` samples, so that each voxel can read its 8 corners.
+/// Row-major with x as the unit stride: `idx = x + y*nx + z*nx*ny`.
+pub struct Densities {
+    /// Number of samples per axis (subdivisions + 1).
+    dims: [usize; 3],
+    /// Flat density buffer, row-major, len = nx*ny*nz.
+    data: Vec<f32>,
 }
 
 impl Densities {

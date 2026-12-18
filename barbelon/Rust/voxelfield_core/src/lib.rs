@@ -1,5 +1,5 @@
-mod surfacenets;
-mod densities;
+pub mod surfacenets;
+pub mod densities;
 
 #[cfg(test)]
 mod tests {

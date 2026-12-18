@@ -76,7 +76,8 @@ const fn compute_crossed_edges() -> [u16; 256] {
     table
 }
 
-//-------------------------------|| PUBLIC API ||--------------------------------//
+
+//-------------------------------|| PUBLIC MeshScratch ||--------------------------------//
 
 /// Scratch buffers reused across chunks: cleared only reallocated when a chunk is bigger than any previous one.
 pub struct MeshScratch {
@@ -95,16 +96,22 @@ impl MeshScratch {
     }
 }
 
-/// Static meshing parameters.
-pub struct SurfaceNets {
-    /// Density value separating inside (< level) from outside (>= level).
-    surface_level: f32,
-}
+
+//-------------------------------|| PUBLIC MeshParams ||--------------------------------//
 
 /// Per-chunk parameters (voxel counts come from the density grid).
 pub struct MeshParams {
     /// Size of one voxel along each axis, chunk-local units.
     pub voxel_size: [f32; 3],
+}
+
+
+//-------------------------------|| PUBLIC SurfaceNets ||--------------------------------//
+
+/// Static meshing parameters.
+pub struct SurfaceNets {
+    /// Density value separating inside (< level) from outside (>= level).
+    surface_level: f32,
 }
 
 /// Sentinel stored in `MeshScratch::buffer` for voxels without a vertex.
@@ -283,6 +290,7 @@ impl SurfaceNets {
     }
 }
 
+
 //-------------------------------|| HELPERS ||--------------------------------//
 
 /// Builds the 8-corner inside mask: bit i set = corner i is inside (< level).
@@ -337,6 +345,7 @@ fn voxel_vertex(
 
     [sum[0] / count, sum[1] / count, sum[2] / count]
 }
+
 
 //-------------------------------|| TESTS ||--------------------------------//
 

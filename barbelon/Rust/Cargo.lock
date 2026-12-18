@@ -154,6 +154,13 @@ name = "voxelfield_core"
 version = "0.1.0"
 
 [[package]]
+name = "voxelfield_generation"
+version = "0.1.0"
+dependencies = [
+ "voxelfield_core",
+]
+
+[[package]]
 name = "voxelfield_godot"
 version = "0.1.0"
 dependencies = [

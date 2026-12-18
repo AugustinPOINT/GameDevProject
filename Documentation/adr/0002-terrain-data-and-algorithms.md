@@ -81,3 +81,5 @@ meshing, and parallelism choices made here affect every later system.
 ## Links
 
 - ADR-0001 (languages), ADR-0003 (documentation); `Bibliography/README.md`
+- ADR-0004 (density representation: clamped band, quantization, bricks +
+  octree details; supersedes the storage details of Decision items 1–2 here)
